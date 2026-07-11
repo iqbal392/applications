@@ -273,7 +273,7 @@ export function Step2Form({ onBack, onNext, defaultValues, onChange }: Props) {
                   ) : (
                     <button type="button" onClick={() => fileInputRef.current?.click()} className="bg-white border border-[#d5d7da] rounded-lg px-3 py-2 flex items-center gap-2 shadow-[0px_1px_1px_rgba(10,13,18,0.05)] cursor-pointer hover:bg-gray-50 transition-colors w-full text-left">
                       <UploadIcon />
-                      <span className="font-['Public_Sans'] font-normal text-base text-[#717680]">JPG, PNG max 2 mb</span>
+                      <span className="font-['Public_Sans'] font-normal text-base text-[#717680]">JPG or PNG, large images optimized automatically</span>
                     </button>
                   )}
                 </div>
