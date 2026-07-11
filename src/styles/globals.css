@@ -1,0 +1,54 @@
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #060606;
+  min-height: 100%;
+}
+
+@keyframes omo-fade-slide-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes omo-soft-page-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.992);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.omo-page-enter {
+  animation: omo-soft-page-enter 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: opacity, transform;
+}
+
+.omo-step-enter {
+  animation: omo-fade-slide-up 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: opacity, transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .omo-page-enter,
+  .omo-step-enter {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    will-change: auto;
+  }
+}

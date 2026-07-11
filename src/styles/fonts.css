@@ -1,0 +1,15 @@
+body {
+  font-family: var(--font-public-sans), sans-serif;
+}
+
+[class*="font-['Instrument_Serif']"] {
+  font-family: var(--font-instrument-serif), serif !important;
+}
+
+[class*="font-['Public_Sans']"] {
+  font-family: var(--font-public-sans), sans-serif !important;
+}
+
+[class*="font-['Inter']"] {
+  font-family: var(--font-inter), sans-serif !important;
+}
