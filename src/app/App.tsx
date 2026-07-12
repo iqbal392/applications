@@ -16,7 +16,7 @@ import { PARTNER_BENEFIT_LABELS, PARTNER_CATEGORY_LABELS, type PartnerApplicatio
 function useIsDesktop() {
   const [isDesktop, setIsDesktop] = useState(false);
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 768px)");
+    const mq = window.matchMedia("(min-width: 1280px)");
     setIsDesktop(mq.matches);
     const handler = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
     mq.addEventListener("change", handler);
@@ -118,9 +118,9 @@ function Step1Form({ onNext, defaultValues, onChange }: {
   };
 
   return (
-    <div className="md:bg-[#f3ede0] md:rounded-2xl flex flex-col md:flex-row w-full md:min-h-[852px]">
+    <div className="xl:bg-[#f3ede0] xl:rounded-2xl flex flex-col xl:flex-row w-full xl:min-h-[852px]">
       {/* Stepper sidebar — desktop only */}
-      <div className="hidden md:flex w-[348px] h-full flex-col px-6 py-10 shrink-0">
+      <div className="hidden xl:flex w-[348px] h-full flex-col px-6 py-10 shrink-0">
         {/* Step 1 - active */}
         <div className="flex gap-3 items-start w-[300px]">
           <div className="shrink-0 flex flex-col items-center self-stretch">
@@ -162,11 +162,11 @@ function Step1Form({ onNext, defaultValues, onChange }: {
       </div>
 
       {/* Form area */}
-      <div className="md:flex-1 md:min-w-0 md:h-full md:p-4">
-        <div className="bg-white rounded-2xl shadow-[0px_4px_2px_rgba(0,0,0,0.05)] flex flex-col p-6 md:p-10 md:min-h-[820px]">
+      <div className="xl:flex-1 xl:min-w-0 xl:h-full xl:p-4">
+        <div className="bg-white rounded-2xl shadow-[0px_4px_2px_rgba(0,0,0,0.05)] flex flex-col p-6 xl:p-10 xl:min-h-[820px]">
           <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col flex-1 justify-between gap-10">
-            <div className="flex flex-col gap-8 md:gap-10">
-              <p className="font-['Instrument_Serif'] leading-[1.119] text-[28px] md:text-[40px] text-black">Contact Info</p>
+            <div className="flex flex-col gap-8 xl:gap-10">
+              <p className="font-['Instrument_Serif'] leading-[1.119] text-[28px] xl:text-[40px] text-black">Contact Info</p>
               <div className="flex flex-col gap-4">
                 {/* Full Name */}
                 <div className="flex flex-col gap-1.5">
@@ -359,15 +359,24 @@ export default function App() {
         /* MOBILE LAYOUT */
         <div>
           {/* Dark header */}
-          <div className="relative z-10 bg-[#060606] flex flex-col gap-4 px-6 pt-[52px] pb-9">
-            <LogoSvg />
-            <p className="font-['Instrument_Serif'] text-[32px] text-white leading-normal">
-              Become Part of the Ecosystem.
-            </p>
-            <p className="font-['Public_Sans'] font-normal text-[13px] text-[#6d6d6d] leading-normal">
+          <div className="relative z-10 bg-[#060606] flex flex-col gap-4 md:gap-6 px-6 md:px-[52px] pt-[52px] pb-9 md:pb-[44px]">
+            <div className="order-1 md:hidden">
+              <LogoSvg />
+            </div>
+            <div className="relative w-full max-w-[390px] order-2">
+              <p className="font-['Instrument_Serif'] text-[32px] md:text-[64px] text-white leading-[1.119]">
+                Become Part of the Ecosystem.
+              </p>
+              <div className="hidden md:block absolute bottom-0 left-[1.36%] h-[5px] w-[74%]">
+                <svg className="block size-full" fill="none" viewBox="0 0 320 7" preserveAspectRatio="none">
+                  <path d={svgPaths.pdce6480} stroke="#EAFF00" strokeLinecap="round" strokeWidth="2" />
+                </svg>
+              </div>
+            </div>
+            <p className="font-['Public_Sans'] font-normal text-[13px] md:text-base text-[#6d6d6d] leading-normal max-w-[390px] order-3">
               {`We're building a trusted network of organizations committed to creating opportunities, strengthening connections, and supporting growth across the Caribbean.`}
             </p>
-            <button className="flex gap-2 items-center" onClick={() => router.push("/")} type="button">
+            <button className="flex gap-2 md:gap-4 items-center order-4 md:order-1" onClick={() => router.push("/")} type="button">
               <div className="relative rounded-full shrink-0 size-5 border border-white/60 flex items-center justify-center">
                 <svg fill="none" viewBox="0 0 12.857 12.857" className="size-[11px]">
                   <path d="M2.946 6.43H10.178" stroke="white" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.07" />
@@ -376,6 +385,9 @@ export default function App() {
               </div>
               <span className="font-['Public_Sans'] font-semibold text-[14px] text-white underline">Back to Home</span>
             </button>
+            <div className="hidden md:block order-4">
+              <LogoSvg />
+            </div>
           </div>
 
           {/* Beige body: horizontal stepper + form */}

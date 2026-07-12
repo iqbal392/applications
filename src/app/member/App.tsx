@@ -798,21 +798,21 @@ function HorizontalStepper({ active }: { active: number }) {
   };
 
   return (
-    <div className="flex h-[90px] items-start py-[12px]" style={{ width: 350 }}>
+    <div className="flex h-[90px] items-start py-[12px] w-full">
       {steps.map((s, i) => {
         const isActive = i === active;
         const isInactive = i > active;
         return (
-          <div key={i} className="flex items-center">
-            <div className={`flex flex-col gap-[6px] h-[78px] items-center ${isInactive ? "opacity-50" : ""}`} style={{ width: 69.5 }}>
+          <div key={i} className={`flex items-center ${i < steps.length - 1 ? "flex-1" : "shrink-0"}`}>
+            <div className={`flex flex-col gap-[6px] h-[78px] items-center shrink-0 ${isInactive ? "opacity-50" : ""}`} style={{ width: 69.5 }}>
               {getMobileIcon(i)}
               <div className="text-center" style={{ fontFamily: "'Public Sans', sans-serif", fontSize: 12, fontWeight: isActive ? 600 : 400, lineHeight: "16px", color: "black" }}>
                 {s.lines.map((l, j) => <p key={j} style={{ margin: 0 }}>{l}</p>)}
               </div>
             </div>
             {i < steps.length - 1 && (
-              <div className="h-[40px] relative shrink-0 w-[24px]">
-                <div className="absolute bg-[#d9d0bc] h-[2px] left-0 rounded-[2px] w-[24px]" style={{ top: "50%", transform: "translateY(-50%)" }} />
+              <div className="h-[40px] relative flex-1 min-w-6">
+                <div className="absolute bg-[#d9d0bc] h-[2px] left-0 right-0 rounded-[2px]" style={{ top: "50%", transform: "translateY(-50%)" }} />
               </div>
             )}
           </div>
@@ -1005,7 +1005,7 @@ function YellowGlow() {
 
 function CircleRings() {
   return (
-    <div className="absolute pointer-events-none" style={{ height: 2053, left: "50%", top: 610, transform: "translateX(-50%)", width: 2052 }}>
+    <div className="absolute pointer-events-none" style={{ height: 2053, left: "50%", maxWidth: 2052, top: 610, transform: "translateX(-50%)", width: "100vw" }}>
       <svg className="absolute block inset-0 size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 2052 2053">
         <circle cx="1026" cy="1026.5" r="506.486" stroke="white" strokeOpacity="0.12" />
         <circle cx="1026.5" cy="1026.5" r="658" stroke="white" strokeOpacity="0.12" />
@@ -1306,12 +1306,12 @@ function LinkedInField({ value, onChange, error }: { value: string; onChange: (v
   return (
     <div className="content-stretch flex flex-col gap-[6px] items-start relative shrink-0 w-full">
       <LabelRow label="Linkedin Profile URL" required />
-      <div className="bg-white content-stretch drop-shadow-[0px_1px_1px_rgba(10,13,18,0.05)] flex items-start relative rounded-[8px] shrink-0 w-full">
+      <div className="bg-white content-stretch drop-shadow-[0px_1px_1px_rgba(10,13,18,0.05)] flex flex-col md:flex-row items-stretch md:items-start relative rounded-[8px] shrink-0 w-full">
         <div aria-hidden className={`absolute border ${error ? "border-[#d95656]" : "border-[#d5d7da]"} border-solid inset-0 pointer-events-none rounded-[8px]`} />
-        <div className="bg-[#efefef] content-stretch flex items-center px-[12px] py-[8px] relative rounded-bl-[8px] rounded-tl-[8px] shrink-0">
+        <div className="bg-[#efefef] content-stretch flex items-center px-[12px] py-[8px] relative rounded-t-[8px] md:rounded-tr-none md:rounded-bl-[8px] shrink-0 w-full md:w-auto">
           <p style={{ fontFamily: "'Public Sans', sans-serif", fontSize: 16, lineHeight: "24px", color: "#535862", whiteSpace: "nowrap" }}>https://linkedin.com/in/</p>
         </div>
-        <div className="bg-white flex-[1_0_0] min-w-px relative rounded-br-[8px] rounded-tr-[8px] self-stretch">
+        <div className="bg-white flex-[1_0_0] min-w-px relative rounded-b-[8px] md:rounded-bl-none md:rounded-tr-[8px] self-stretch">
           <div className="flex flex-row items-center overflow-clip rounded-[inherit] size-full">
             <div className="content-stretch flex gap-[8px] items-center px-[12px] py-[8px] relative size-full">
               <input
@@ -1324,7 +1324,7 @@ function LinkedInField({ value, onChange, error }: { value: string; onChange: (v
               />
             </div>
           </div>
-          <div aria-hidden className={`absolute border ${error ? "border-[#d95656]" : "border-[#d5d7da]"} border-solid inset-0 pointer-events-none rounded-br-[8px] rounded-tr-[8px]`} />
+          <div aria-hidden className={`absolute border ${error ? "border-[#d95656]" : "border-[#d5d7da]"} border-solid inset-0 pointer-events-none rounded-b-[8px] md:rounded-bl-none md:rounded-tr-[8px]`} />
         </div>
       </div>
       {error && <p style={{ fontFamily: "'Public Sans', sans-serif", fontSize: 12, color: "#d95656" }}>{error}</p>}
@@ -1742,13 +1742,13 @@ export default function App() {
 
   /* ── Shared left hero panel ──────────────────────────────── */
   const LeftHero = () => (
-    <div className="content-stretch flex flex-col gap-[24px] items-start relative shrink-0 w-[300px] xl:w-[368px]">
-      <BackButton />
-      <div className="grid-rows-[max-content] inline-grid leading-[0] place-items-start relative shrink-0 w-full">
-        <p className="col-1 row-1 not-italic relative w-full" style={{ fontFamily: "'Instrument Serif', serif", fontSize: 64, lineHeight: 1.119, color: "white" }}>
+    <div className="flex flex-col gap-5 lg:gap-6 items-start w-full lg:shrink-0 lg:w-[368px] lg:sticky lg:top-24 lg:self-start">
+      <Logo />
+      <div className="grid-rows-[max-content] inline-grid leading-[0] place-items-start relative w-full">
+        <p className="col-1 row-1 not-italic relative w-full text-[48px] lg:text-[64px]" style={{ fontFamily: "'Instrument Serif', serif", lineHeight: 1.119, color: "white" }}>
           Request Your Invitation.
         </p>
-        <div className="col-1 h-[5px] relative row-1" style={{ marginLeft: "1.36%", marginTop: 131.5, width: "60.32%" }}>
+        <div className="hidden lg:block col-1 h-[5px] relative row-1" style={{ marginLeft: "1.36%", marginTop: 131.5, width: "60.32%" }}>
           <div className="absolute inset-[-20%_-0.49%_-20%_-0.45%]">
             <HeroUnderline />
           </div>
@@ -1759,30 +1759,31 @@ export default function App() {
         <p style={{ lineHeight: "normal", marginBottom: 0 }}>​</p>
         <p style={{ lineHeight: "normal" }}>Our admissions committee reviews every application individually to ensure absolute talent density and mutual value. We do not optimize for raw volume. Complete your brief professional profile below so we can understand what you are building and how you will strengthen the region.</p>
       </div>
-      <Logo />
+      <BackButton />
     </div>
   );
 
   /* ── Mobile header ───────────────────────────────────────── */
   const MobileHeader = () => (
-    <div className="bg-[#060606] content-stretch flex flex-col gap-[24px] items-start overflow-clip pb-[44px] pt-[52px] px-[52px] max-[420px]:px-[32px] max-[360px]:px-[20px] relative shrink-0 w-full">
-      <BackButton small />
-      <div className="grid-rows-[max-content] inline-grid leading-[0] place-items-start relative shrink-0 w-full max-w-[390px]">
-        <p className="col-1 row-1 not-italic relative w-full" style={{ fontFamily: "'Instrument Serif', serif", fontSize: 64, lineHeight: 1.119, color: "white" }}>
+    <div className="relative z-10 bg-[#060606] flex flex-col gap-4 md:gap-6 px-6 md:px-[52px] pt-[52px] pb-9 md:pb-[44px]">
+      <Logo />
+      <div className="relative w-full max-w-[390px] order-2">
+        <p className="font-['Instrument_Serif'] text-[32px] md:text-[64px] text-white leading-[1.119]">
           Request Your Invitation.
         </p>
-        <div className="col-1 h-[5px] relative row-1" style={{ marginLeft: "1.36%", marginTop: 131.5, width: "60.32%" }}>
+        <div className="hidden md:block absolute bottom-0 left-[1.36%] h-[5px] w-[60.32%]">
           <div className="absolute inset-[-20%_-0.49%_-20%_-0.45%]">
             <HeroUnderline />
           </div>
         </div>
       </div>
-      <div className="max-w-[390px]" style={{ fontFamily: "'Public Sans', sans-serif", fontSize: 16, color: "#6d6d6d", lineHeight: 0 }}>
-        <p style={{ lineHeight: "normal", marginBottom: 0 }}>We are built for calibre, not clout. The Shared Success Network is a curated, application-only ecosystem for proven founders and executives.</p>
-        <p style={{ lineHeight: "normal", marginBottom: 0 }}>​</p>
-        <p style={{ lineHeight: "normal" }}>Our admissions committee reviews every application individually to ensure absolute talent density and mutual value. We do not optimize for raw volume. Complete your brief professional profile below so we can understand what you are building and how you will strengthen the region.</p>
+      <div className="font-['Public_Sans'] font-normal text-[13px] md:text-base text-[#6d6d6d] leading-normal max-w-[390px] order-3">
+        <p>We are built for calibre, not clout. The Shared Success Network is a curated, application-only ecosystem for proven founders and executives.</p>
+        <p className="mt-3">Our admissions committee reviews every application individually to ensure absolute talent density and mutual value. We do not optimize for raw volume. Complete your brief professional profile below so we can understand what you are building and how you will strengthen the region.</p>
       </div>
-      <Logo />
+      <div className="order-4">
+        <BackButton small />
+      </div>
     </div>
   );
 
@@ -2007,7 +2008,7 @@ export default function App() {
 
   /* ── Beige sidebar (desktop) ─────────────────────────────── */
   const DesktopSidebar = () => (
-    <div className="h-full relative shrink-0 w-[308px] xl:w-[348px]">
+    <div className="h-full relative shrink-0 w-[348px]">
       <div className="flex flex-col justify-center size-full">
         <div className="content-stretch flex flex-col items-start justify-between px-[24px] py-[40px] relative size-full">
           <VerticalStepper active={step - 1} />
@@ -2022,25 +2023,24 @@ export default function App() {
   }
 
   return (
-    <div className="size-full bg-[#060606] overflow-y-auto overflow-x-hidden">
-
-      <div className="hidden 2xl:flex min-h-screen flex-col justify-center px-[32px] lg:px-[64px] py-[120px] relative overflow-clip gap-[48px]">
+    <div className="bg-[#060606] min-h-screen w-full overflow-x-hidden">
+      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
         <CircleRings />
         <YellowGlow />
+      </div>
 
-        <div className="omo-page-enter content-stretch flex gap-[24px] xl:gap-[48px] items-center relative shrink-0 w-full max-w-[1440px] mx-auto z-10">
+      <div className="relative z-10 hidden xl:flex flex-col gap-8 lg:gap-12 px-8 lg:px-12 py-12 lg:py-24">
+        <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start w-full max-w-[1344px] mx-auto">
           <LeftHero />
 
           {/* RIGHT BEIGE PANEL */}
-          <div className="bg-[#f3ede0] content-stretch flex flex-[1_0_0] h-[852px] items-start min-w-px overflow-clip relative rounded-[16px]">
+          <div className="bg-[#f3ede0] rounded-2xl flex flex-row w-full lg:w-auto lg:flex-1 lg:min-w-0 min-h-[852px] overflow-clip">
             <DesktopSidebar />
 
             {/* Form area */}
-            <div className="flex-[1_0_0] h-full min-w-px relative">
-              <div className="flex flex-row items-center size-full">
-                <div className="content-stretch flex items-center p-[16px] relative size-full">
-                  <div className="bg-white drop-shadow-[0px_4px_2px_rgba(0,0,0,0.05)] flex-[1_0_0] h-full min-w-px relative rounded-[16px] overflow-y-auto">
-                    <div key={`desktop-step-${step}`} className="omo-step-enter flex flex-col justify-between p-[40px] min-h-full">
+            <div className="flex-1 min-w-0 h-full p-4">
+              <div className="bg-white drop-shadow-[0px_4px_2px_rgba(0,0,0,0.05)] flex flex-col rounded-[16px] min-h-[820px] overflow-y-auto">
+                <div key={`desktop-step-${step}`} className="omo-step-enter flex flex-col justify-between p-6 lg:p-10 min-h-[820px]">
 
                       {/* ── Step 1 desktop form ── */}
                       {step === 1 && <>
@@ -2090,8 +2090,6 @@ export default function App() {
                         </div>
                       </>}
 
-                    </div>
-                  </div>
                 </div>
               </div>
             </div>
@@ -2099,11 +2097,11 @@ export default function App() {
         </div>
       </div>
 
-      <div className="omo-page-enter flex flex-col 2xl:hidden min-h-screen mx-auto w-full max-w-[1280px]">
+      <div className="relative z-10 flex flex-col xl:hidden min-h-screen mx-auto w-full">
         <MobileHeader />
 
         {/* Beige form body */}
-        <div className="bg-[#f3ede0] content-stretch flex flex-col gap-[24px] items-start overflow-visible pb-[32px] pt-[8px] px-[20px] max-[360px]:px-[16px] relative rounded-tl-[16px] rounded-tr-[16px] shrink-0 w-full">
+        <div className="bg-[#f3ede0] content-stretch flex flex-col gap-[24px] items-start overflow-visible pb-[32px] pt-[8px] px-4 relative rounded-t-3xl shrink-0 w-full">
           <HorizontalStepper active={step - 1} />
 
           {/* ── Step 1 mobile form ── */}

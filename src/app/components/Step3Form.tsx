@@ -187,9 +187,9 @@ export function Step3Form({ onBack, onSubmit, previewLogoFile, previewOrgName, p
   const remainingBenefits = BENEFIT_ITEMS.filter((b) => !addedBenefits.includes(b.id));
 
   return (
-    <div className="md:bg-[#f3ede0] md:rounded-2xl flex flex-col md:flex-row w-full md:min-h-[852px]">
+    <div className="xl:bg-[#f3ede0] xl:rounded-2xl flex flex-col xl:flex-row w-full xl:min-h-[852px]">
       {/* Sidebar — desktop only */}
-      <div className="hidden md:flex w-[348px] flex-col gap-10 px-6 py-10 shrink-0">
+      <div className="hidden xl:flex w-[348px] flex-col gap-10 px-6 py-10 shrink-0">
         {/* Stepper */}
         <div className="flex flex-col">
           {/* Step 1 - completed */}
@@ -302,12 +302,12 @@ export function Step3Form({ onBack, onSubmit, previewLogoFile, previewOrgName, p
       </div>
 
       {/* Form area */}
-      <div className="md:flex-1 md:min-w-0 md:p-4">
-        <div className="bg-white rounded-2xl shadow-[0px_4px_2px_rgba(0,0,0,0.05)] flex flex-col p-6 md:p-10 md:min-h-[820px]">
-          <form onSubmit={handleFormSubmit} className="flex flex-col flex-1 justify-between gap-10 md:gap-12">
+      <div className="xl:flex-1 xl:min-w-0 xl:p-4">
+        <div className="bg-white rounded-2xl shadow-[0px_4px_2px_rgba(0,0,0,0.05)] flex flex-col p-6 xl:p-10 xl:min-h-[820px]">
+          <form onSubmit={handleFormSubmit} className="flex flex-col flex-1 justify-between gap-10 xl:gap-12">
             {/* Content */}
-            <div className="flex flex-col gap-8 md:gap-10">
-              <p className="font-['Instrument_Serif'] leading-[1.119] text-[28px] md:text-[40px] text-black">Benefits</p>
+            <div className="flex flex-col gap-8 xl:gap-10">
+              <p className="font-['Instrument_Serif'] leading-[1.119] text-[28px] xl:text-[40px] text-black">Benefits</p>
 
               <div className="flex flex-col gap-6">
                 {/* Business Category — single select */}
