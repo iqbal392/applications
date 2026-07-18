@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { withApplicationUniqueId } from "../../lib/application-unique-id";
 
 const MEMBER_APPLICATION_SCRIPT_URL = process.env.NEXT_PUBLIC_GOOGLE_SHEETS_WEB_APP_URL;
 const PARTNER_APPLICATION_SCRIPT_URL = process.env.PARTNER_APPLICATION_SCRIPT_URL;
@@ -25,6 +26,10 @@ type AppsScriptResponse = {
   error?: string;
 };
 
+function isJsonObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
 export async function POST(request: Request) {
   const submissionUrl = getMemberSubmissionUrl();
 
@@ -36,7 +41,8 @@ export async function POST(request: Request) {
   }
 
   try {
-    const payload: unknown = await request.json();
+    const body: unknown = await request.json();
+    const payload = isJsonObject(body) ? withApplicationUniqueId(body, "member") : body;
     const response = await fetch(submissionUrl, {
       method: "POST",
       headers: {

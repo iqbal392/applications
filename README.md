@@ -10,19 +10,18 @@ Combined Next.js app for both application flows.
 
 ## Environment
 
-Copy `.env.example` to `.env.local` and set both URLs:
+Copy `.env.example` to `.env.local` and set the Apps Script URL:
 
-- `PARTNER_APPLICATION_SCRIPT_URL` for partner submissions.
-- `NEXT_PUBLIC_GOOGLE_SHEETS_WEB_APP_URL` for member submissions when you deploy the member-only Apps Script.
+- `PARTNER_APPLICATION_SCRIPT_URL` for the combined member and partner Apps Script deployment.
+- `NEXT_PUBLIC_GOOGLE_SHEETS_WEB_APP_URL` is optional for a separate member deployment; when omitted or invalid, member submissions use `PARTNER_APPLICATION_SCRIPT_URL`.
 
-If `NEXT_PUBLIC_GOOGLE_SHEETS_WEB_APP_URL` is not a valid Apps Script Web App URL, member submissions use `PARTNER_APPLICATION_SCRIPT_URL`. The bundled partner Apps Script already routes member payloads to the `Member Application` sheet tab and partner payloads to the `Partner Application` sheet tab.
+The bundled Apps Script routes member payloads to the `Member Application` sheet tab and partner payloads to the `Partner Application` sheet tab.
 
 The original submit payloads and API interactions are preserved.
 
-## Apps Script files
+## Apps Script file
 
-- `google-apps-script/member-application.gs` - original member Apps Script setup.
-- `google-apps-script/partner-application.gs` - original partner Apps Script setup.
+- `google-apps-script/application.gs` - combined member and partner Apps Script setup.
 
 Keep using the deployed URLs that match each flow's environment variable.
 

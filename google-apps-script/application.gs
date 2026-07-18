@@ -1,10 +1,12 @@
 const MEMBER_SHEET_NAME = "Member Application";
 const PARTNER_SHEET_NAME = "Partner Application";
-const MEMBER_UPLOAD_FOLDER_NAME = "Application Uploads / Member";
-const PARTNER_UPLOAD_FOLDER_NAME = "Application Uploads / Partner";
+const APPLICATION_UPLOAD_ROOT_FOLDER_NAME = "Application";
+const MEMBER_UPLOAD_FOLDER_NAME = APPLICATION_UPLOAD_ROOT_FOLDER_NAME + " / Member";
+const PARTNER_UPLOAD_FOLDER_NAME = APPLICATION_UPLOAD_ROOT_FOLDER_NAME + " / Partner";
 
 const MEMBER_HEADERS = [
   "submitted_at",
+  "unique_id",
   "full_name",
   "first_name",
   "last_name",
@@ -28,6 +30,7 @@ const MEMBER_HEADERS = [
 
 const PARTNER_HEADERS = [
   "submitted_at",
+  "unique_id",
   "contact_full_name",
   "contact_email",
   "contact_whatsapp",
@@ -63,10 +66,13 @@ function doPost(e) {
 
 function handleMemberApplication_(data) {
   const sheet = getSheet_(MEMBER_SHEET_NAME);
+  const uniqueId = getUniqueId_(data, "member");
+  const uploadFolderPath = getApplicationFolderPath_("Member", uniqueId);
   const rowData = {
     ...data,
-    resume: uploadApplicationFile_(data.resume, "resume", MEMBER_UPLOAD_FOLDER_NAME),
-    headshot: uploadApplicationFile_(data.headshot, "headshot", MEMBER_UPLOAD_FOLDER_NAME),
+    unique_id: uniqueId,
+    resume: uploadApplicationFile_(data.resume, "resume", uploadFolderPath),
+    headshot: uploadApplicationFile_(data.headshot, "headshot", uploadFolderPath),
   };
 
   ensureHeaders_(sheet, MEMBER_HEADERS);
@@ -80,9 +86,12 @@ function handleMemberApplication_(data) {
 
 function handlePartnerApplication_(data) {
   const sheet = getSheet_(PARTNER_SHEET_NAME);
+  const uniqueId = getUniqueId_(data, "partner");
+  const uploadFolderPath = getApplicationFolderPath_("Partner", uniqueId);
   const rowData = {
     ...data,
-    organization_logo: uploadApplicationFile_(data.organization_logo, "organization-logo", PARTNER_UPLOAD_FOLDER_NAME),
+    unique_id: uniqueId,
+    organization_logo: uploadApplicationFile_(data.organization_logo, "organization-logo", uploadFolderPath),
   };
 
   ensureHeaders_(sheet, PARTNER_HEADERS);
@@ -126,6 +135,19 @@ function getUploadFolder_(folderPath) {
   }
 
   return folder;
+}
+
+function getApplicationFolderPath_(applicationType, uniqueId) {
+  return APPLICATION_UPLOAD_ROOT_FOLDER_NAME + " / " + applicationType + " / " + sanitizeFolderName_(uniqueId);
+}
+
+function getUniqueId_(data, applicationType) {
+  if (data && data.unique_id && String(data.unique_id).trim() !== "") {
+    return String(data.unique_id).trim();
+  }
+
+  const timestamp = new Date().toISOString().replace(/[-:.TZ]/g, "").slice(0, 14);
+  return applicationType + "-" + timestamp + "-" + Utilities.getUuid().slice(0, 8);
 }
 
 function getOrCreateRootFolder_(folderName) {
@@ -192,6 +214,10 @@ function uploadApplicationFile_(fileData, label, folderName) {
 
 function sanitizeFileName_(fileName) {
   return String(fileName).replace(/[\\/:*?"<>|]/g, "-").slice(0, 180);
+}
+
+function sanitizeFolderName_(folderName) {
+  return String(folderName).replace(/[\\/:*?"<>|]/g, "-").slice(0, 180);
 }
 
 function setLinkedInLink_(sheet, headers, header, value) {

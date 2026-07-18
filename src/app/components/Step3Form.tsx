@@ -1,18 +1,19 @@
 import { useEffect, useState } from "react";
 import svgPaths from "../../imports/Frame88/svg-na8n6gztp";
 import imgBanner from "../../imports/image-9.png";
+import { DEFAULT_PARTNER_BENEFIT_CATEGORY, PARTNER_BENEFIT_ITEMS_BY_CATEGORY, PARTNER_CATEGORIES, type PartnerCategoryId } from "../lib/partner-benefits";
 
 export type Step3Data = {
-  category: string;
-  benefits: string[];
+  category: PartnerCategoryId;
+  benefits: readonly string[];
   benefitValues: Record<string, string>;
   agreeTerms: boolean;
   agreePrivacy: boolean;
 };
 
 export type Step3InternalState = {
-  selectedCategory: string | null;
-  addedBenefits: string[];
+  selectedCategory: PartnerCategoryId | null;
+  addedBenefits: readonly string[];
   benefitValues: Record<string, string>;
   agreeTerms: boolean;
   agreePrivacy: boolean;
@@ -30,26 +31,7 @@ type Props = {
   submissionError?: string | null;
 };
 
-const CATEGORIES = [
-  { id: "hotels", label: "Hotels" },
-  { id: "cultural", label: "Cultural & Experiential" },
-  { id: "travel", label: "Travel & Aviation" },
-  { id: "restaurants", label: "Restaurants" },
-  { id: "products", label: "Products" },
-  { id: "lifestyle", label: "Lifestyle & Wellness" },
-];
-
-const BENEFIT_ITEMS = [
-  { id: "member-rate", label: "Member Rate", hasInput: true, placeholder: "Discount Rate e.g $200 or 20%", hint: "(Flat rate or percentage off) per night" },
-  { id: "room-upgrade", label: "Complimentary Room Upgrade", hasInput: false },
-  { id: "wifi", label: "Complimentary Wi-Fi", hasInput: false },
-  { id: "early-checkin", label: "Early Check-in", hasInput: false },
-  { id: "late-checkout", label: "Late Check-out", hasInput: false },
-  { id: "pool-gym-spa", label: "Complimentary Access to Pool / Gym / Spa", hasInput: false },
-  { id: "parking", label: "Free Parking", hasInput: false },
-];
-
-function CategoryIcon({ id, selected }: { id: string; selected: boolean }) {
+function CategoryIcon({ id, selected }: { id: PartnerCategoryId; selected: boolean }) {
   const color = selected ? "#EEFF00" : "#584D34";
   if (id === "hotels") {
     return (
@@ -128,8 +110,8 @@ function WorksIcon() {
 }
 
 export function Step3Form({ onBack, onSubmit, previewLogoFile, previewOrgName, previewIndustry, defaultState, isSubmitting = false, onStateChange, submissionError }: Props) {
-  const [selectedCategory, setSelectedCategory] = useState<string | null>(defaultState?.selectedCategory ?? null);
-  const [addedBenefits, setAddedBenefits] = useState<string[]>(defaultState?.addedBenefits ?? []);
+  const [selectedCategory, setSelectedCategory] = useState<PartnerCategoryId | null>(defaultState?.selectedCategory ?? null);
+  const [addedBenefits, setAddedBenefits] = useState<string[]>([...(defaultState?.addedBenefits ?? [])]);
   const [benefitValues, setBenefitValues] = useState<Record<string, string>>(defaultState?.benefitValues ?? {});
   const [benefitAccordionOpen, setBenefitAccordionOpen] = useState((defaultState?.addedBenefits?.length ?? 0) > 0);
   const [agreeTerms, setAgreeTerms] = useState(defaultState?.agreeTerms ?? false);
@@ -163,8 +145,13 @@ export function Step3Form({ onBack, onSubmit, previewLogoFile, previewOrgName, p
     void onSubmit({ category: selectedCategory, benefits: addedBenefits, benefitValues, agreeTerms, agreePrivacy });
   };
 
-  const toggleCategory = (id: string) => {
+  const benefitItems = PARTNER_BENEFIT_ITEMS_BY_CATEGORY[selectedCategory ?? DEFAULT_PARTNER_BENEFIT_CATEGORY];
+
+  const toggleCategory = (id: PartnerCategoryId) => {
     setSelectedCategory((prev) => (prev === id ? null : id));
+    setAddedBenefits([]);
+    setBenefitValues({});
+    setBenefitAccordionOpen(false);
   };
 
   const addBenefit = (id: string) => {
@@ -183,8 +170,8 @@ export function Step3Form({ onBack, onSubmit, previewLogoFile, previewOrgName, p
     });
   };
 
-  const addedBenefitItems = BENEFIT_ITEMS.filter((b) => addedBenefits.includes(b.id));
-  const remainingBenefits = BENEFIT_ITEMS.filter((b) => !addedBenefits.includes(b.id));
+  const addedBenefitItems = benefitItems.filter((b) => addedBenefits.includes(b.id));
+  const remainingBenefits = benefitItems.filter((b) => !addedBenefits.includes(b.id));
 
   return (
     <div className="xl:bg-[#f3ede0] xl:rounded-2xl flex flex-col xl:flex-row w-full xl:min-h-[852px]">
@@ -255,7 +242,7 @@ export function Step3Form({ onBack, onSubmit, previewLogoFile, previewOrgName, p
                       <span className="backdrop-blur-[77.1px] bg-[rgba(255,255,255,0.25)] border border-[rgba(255,255,255,0.45)] flex items-center justify-center px-3 rounded-full font-['Public_Sans'] font-semibold text-xs text-white leading-7 whitespace-nowrap">
                         {previewIndustry
                           ? previewIndustry.split(" ")[0]
-                          : CATEGORIES.find((c) => c.id === selectedCategory)?.label.split(" ")[0]}
+                          : PARTNER_CATEGORIES.find((c) => c.id === selectedCategory)?.label.split(" ")[0]}
                       </span>
                     )}
                   </div>
@@ -314,7 +301,7 @@ export function Step3Form({ onBack, onSubmit, previewLogoFile, previewOrgName, p
                 <div className="flex flex-col gap-4">
                   <p className="font-['Public_Sans'] font-medium leading-5 text-base text-black">Select Your Business Category</p>
                   <div className="flex flex-wrap gap-3">
-                    {CATEGORIES.map((cat) => {
+                    {PARTNER_CATEGORIES.map((cat) => {
                       const selected = selectedCategory === cat.id;
                       return (
                         <button
@@ -387,9 +374,11 @@ export function Step3Form({ onBack, onSubmit, previewLogoFile, previewOrgName, p
                                           <p className="font-['Public_Sans'] font-medium leading-5 text-[14px] text-black whitespace-nowrap shrink-0">
                                             {benefit.label}
                                           </p>
-                                          <p className="font-['Public_Sans'] italic font-normal text-[#5e5e5e] text-[12px] whitespace-nowrap truncate">
-                                            {benefit.hint}
-                                          </p>
+                                          {"hint" in benefit && benefit.hint ? (
+                                            <p className="font-['Public_Sans'] italic font-normal text-[#5e5e5e] text-[12px] whitespace-nowrap truncate">
+                                              {benefit.hint}
+                                            </p>
+                                          ) : null}
                                         </div>
                                         <button
                                           type="button"
@@ -454,7 +443,7 @@ export function Step3Form({ onBack, onSubmit, previewLogoFile, previewOrgName, p
                                   <path d="M11.0845 7.00117H2.91666" stroke="black" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" />
                                 </svg>
                               </div>
-                              <p className="font-['Public_Sans'] font-medium leading-[1.29] text-[12px] text-black whitespace-nowrap">
+                              <p className="font-['Public_Sans'] font-medium leading-[1.29] text-[12px] text-black text-left whitespace-normal">
                                 {benefit.label}
                               </p>
                             </button>

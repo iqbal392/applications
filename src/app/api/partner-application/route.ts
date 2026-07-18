@@ -1,6 +1,11 @@
 import ky, { NetworkError, TimeoutError } from "ky";
 import { NextResponse } from "next/server";
+import { withApplicationUniqueId } from "../../lib/application-unique-id";
 import { partnerApplicationPayloadSchema } from "../../lib/partner-application";
+
+function isJsonObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
 
 export async function POST(request: Request) {
   const endpoint = process.env.PARTNER_APPLICATION_SCRIPT_URL;
@@ -18,7 +23,8 @@ export async function POST(request: Request) {
     throw error;
   }
 
-  const parsed = partnerApplicationPayloadSchema.safeParse(body);
+  const payload = isJsonObject(body) ? withApplicationUniqueId(body, "partner") : body;
+  const parsed = partnerApplicationPayloadSchema.safeParse(payload);
   if (!parsed.success) {
     return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "Invalid partner application payload", ok: false }, { status: 400 });
   }

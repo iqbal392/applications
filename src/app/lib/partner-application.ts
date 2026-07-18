@@ -1,4 +1,5 @@
 import { z } from "zod";
+export { PARTNER_BENEFIT_LABELS, PARTNER_CATEGORY_LABELS } from "./partner-benefits";
 
 export const partnerUploadFileSchema = z.object({
   data: z.string().min(1),
@@ -8,6 +9,7 @@ export const partnerUploadFileSchema = z.object({
 
 export const partnerApplicationPayloadSchema = z.object({
   application_type: z.literal("partner"),
+  unique_id: z.string().min(1).optional(),
   submitted_at: z.string().min(1),
   contact_full_name: z.string().min(1),
   contact_email: z.string().email(),
@@ -35,22 +37,3 @@ export const partnerApplicationPayloadSchema = z.object({
 export type PartnerApplicationPayload = z.infer<typeof partnerApplicationPayloadSchema>;
 
 export type PartnerUploadFile = z.infer<typeof partnerUploadFileSchema>;
-
-export const PARTNER_CATEGORY_LABELS: Readonly<Record<string, string>> = {
-  cultural: "Cultural & Experiential",
-  hotels: "Hotels",
-  lifestyle: "Lifestyle & Wellness",
-  products: "Products",
-  restaurants: "Restaurants",
-  travel: "Travel & Aviation",
-};
-
-export const PARTNER_BENEFIT_LABELS: Readonly<Record<string, string>> = {
-  "early-checkin": "Early Check-in",
-  "late-checkout": "Late Check-out",
-  "member-rate": "Member Rate",
-  parking: "Free Parking",
-  "pool-gym-spa": "Complimentary Access to Pool / Gym / Spa",
-  "room-upgrade": "Complimentary Room Upgrade",
-  wifi: "Complimentary Wi-Fi",
-};
