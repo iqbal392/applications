@@ -374,7 +374,7 @@ export function Step3Form({ onBack, onSubmit, previewLogoFile, previewOrgName, p
                                           <p className="font-['Public_Sans'] font-medium leading-5 text-[14px] text-black whitespace-nowrap shrink-0">
                                             {benefit.label}
                                           </p>
-                                          {"hint" in benefit && benefit.hint ? (
+                                          {"hint" in benefit && typeof benefit.hint === "string" && benefit.hint.length > 0 ? (
                                             <p className="font-['Public_Sans'] italic font-normal text-[#5e5e5e] text-[12px] whitespace-nowrap truncate">
                                               {benefit.hint}
                                             </p>
@@ -435,7 +435,7 @@ export function Step3Form({ onBack, onSubmit, previewLogoFile, previewOrgName, p
                               key={benefit.id}
                               type="button"
                               onClick={() => addBenefit(benefit.id)}
-                              className="bg-white flex gap-2 items-center overflow-clip p-2 rounded-[50px] shrink-0 cursor-pointer hover:bg-gray-50 transition-colors"
+                              className="bg-white flex max-w-full min-w-0 gap-2 items-start p-2 rounded-[20px] cursor-pointer hover:bg-gray-50 transition-colors"
                             >
                               <div className="bg-[#dfd4bb] rounded-[50px] shrink-0 size-5 flex items-center justify-center">
                                 <svg fill="none" viewBox="0 0 14 14" className="size-3.5">
@@ -443,7 +443,7 @@ export function Step3Form({ onBack, onSubmit, previewLogoFile, previewOrgName, p
                                   <path d="M11.0845 7.00117H2.91666" stroke="black" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" />
                                 </svg>
                               </div>
-                              <p className="font-['Public_Sans'] font-medium leading-[1.29] text-[12px] text-black text-left whitespace-normal">
+                              <p className="min-w-0 flex-1 font-['Public_Sans'] font-medium leading-[1.29] text-[12px] text-black text-left whitespace-normal break-words">
                                 {benefit.label}
                               </p>
                             </button>

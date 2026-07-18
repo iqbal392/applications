@@ -19,12 +19,25 @@ export type PartnerBenefitItem = {
 
 const HOTEL_BENEFITS = [
   { id: "member-rate", label: "Member Rate", hasInput: true, placeholder: "Discount Rate e.g $200 or 20%", hint: "(Flat rate or percentage off) per night" },
-  { id: "room-upgrade", label: "Complimentary Room Upgrade", hasInput: false },
+  { id: "room-upgrade", label: "Complimentary room upgrade (if available)", hasInput: false },
+  { id: "early-checkin", label: "Early check-in (subject to availability)", hasInput: false },
+  { id: "late-checkout", label: "Late check-out (subject to availability)", hasInput: false },
   { id: "wifi", label: "Complimentary Wi-Fi", hasInput: false },
-  { id: "early-checkin", label: "Early Check-in", hasInput: false },
-  { id: "late-checkout", label: "Late Check-out", hasInput: false },
-  { id: "pool-gym-spa", label: "Complimentary Access to Pool / Gym / Spa", hasInput: false },
-  { id: "parking", label: "Free Parking", hasInput: false },
+  { id: "parking", label: "Free parking", hasInput: false },
+  { id: "pool-gym-spa", label: "Complimentary Access to pool / gym / spa", hasInput: false },
+  { id: "hotel-airport-shuttle", label: "Complimentary shuttle to airport", hasInput: false },
+  { id: "hotel-food-beverage", label: "10% off food & beverage", hasInput: false },
+  { id: "hotel-work-pass", label: "20% off Work-from-Hotel day pass", hasInput: false },
+  { id: "hotel-venue-site-fee", label: "$100XCD Venue/site-fee for non-commercial photo/content shoots", hasInput: false },
+] as const satisfies readonly PartnerBenefitItem[];
+
+const TRAVEL_BENEFITS = [
+  { id: "travel-discount", label: "20% Discount on flights, transfers, or travel services", hasInput: false },
+  { id: "travel-upgrade", label: "Complimentary upgrade (if available)", hasInput: false },
+  { id: "travel-priority-boarding", label: "Priority boarding", hasInput: false },
+  { id: "travel-flexible-booking", label: "Flexible booking or softer cancellation policies", hasInput: false },
+  { id: "travel-lounge-access", label: "Complimentary lounge access", hasInput: false },
+  { id: "travel-luggage-allowance", label: "Luggage allowance (1st bag free)", hasInput: false },
 ] as const satisfies readonly PartnerBenefitItem[];
 
 const PRODUCT_BENEFITS = [
@@ -65,7 +78,7 @@ export const PARTNER_BENEFIT_ITEMS_BY_CATEGORY = {
   lifestyle: LIFESTYLE_BENEFITS,
   products: PRODUCT_BENEFITS,
   restaurants: RESTAURANT_BENEFITS,
-  travel: HOTEL_BENEFITS,
+  travel: TRAVEL_BENEFITS,
 } satisfies Readonly<Record<PartnerCategoryId, readonly PartnerBenefitItem[]>>;
 
 export const PARTNER_CATEGORY_LABELS: Readonly<Record<string, string>> = Object.fromEntries(
@@ -75,6 +88,7 @@ export const PARTNER_CATEGORY_LABELS: Readonly<Record<string, string>> = Object.
 export const PARTNER_BENEFIT_LABELS: Readonly<Record<string, string>> = Object.fromEntries(
   [
     ...HOTEL_BENEFITS,
+    ...TRAVEL_BENEFITS,
     ...PRODUCT_BENEFITS,
     ...CULTURAL_BENEFITS,
     ...LIFESTYLE_BENEFITS,
