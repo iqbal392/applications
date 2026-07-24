@@ -8,6 +8,18 @@ import success2Svg from "../../imports/Success-1/svg-3qjdb2veeq";
 import svgPaths from "../../imports/Step1Empty/svg-2j8z08r69k";
 
 const CONFETTI_COLORS = ["#FFD900", "#FFFFED", "#EEFF00", "#FFFFED", "#FDFDB9", "#EEFF00"];
+const SITE_URL = "https://islandinnovators.org";
+
+function SocialShares() {
+  return (
+    <div className="flex items-center gap-3">
+      <span className="font-['Public_Sans'] text-xs text-[#a6a6a6]">Share</span>
+      <a className="font-['Public_Sans'] text-xs font-semibold text-[#eeff00] underline" href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(SITE_URL)}`} rel="noreferrer" target="_blank">LinkedIn</a>
+      <a className="font-['Public_Sans'] text-xs font-semibold text-[#eeff00] underline" href={`https://x.com/intent/post?url=${encodeURIComponent(SITE_URL)}`} rel="noreferrer" target="_blank">X</a>
+      <a className="font-['Public_Sans'] text-xs font-semibold text-[#eeff00] underline" href={`mailto:?subject=${encodeURIComponent("Island Innovators")}&body=${encodeURIComponent(SITE_URL)}`}>Email</a>
+    </div>
+  );
+}
 
 function SuccessMotionStyles() {
   return (
@@ -178,10 +190,7 @@ function SuccessCopy({ align = "center", size = "desktop" }: { align?: "left" | 
         width: size === "desktop" ? 740 : undefined,
       }}
     >
-      <p style={{ lineHeight: "normal", marginBottom: 0 }}>Thank you for your interest in the Shared Success Network. Your application has been successfully submitted and is currently in our queue. </p>
-      <p style={{ lineHeight: "normal", marginBottom: 0 }}>​</p>
-      <p style={{ lineHeight: "normal", marginBottom: 0 }}>We prioritize talent density over volume. Our admissions committee evaluates every candidate individually to ensure alignment with our mission: building world-class innovation in the Caribbean. </p>
-      <p style={{ lineHeight: "normal" }}>When a localized membership circle opens in your country, your application will undergo full review. You will be notified via email of your status.</p>
+      <p style={{ lineHeight: "normal" }}>Your application has been securely saved.</p>
     </div>
   );
 }
@@ -198,7 +207,8 @@ function MobileSuccess() {
           Application Received.
         </p>
         <SuccessCopy align="left" size="mobile" />
-        <Link className="underline font-semibold text-white cursor-pointer" href="/" style={{ fontFamily: "'Public Sans', sans-serif", fontSize: 14 }}>
+        <SocialShares />
+        <Link className="underline font-semibold text-white cursor-pointer" href={SITE_URL} style={{ fontFamily: "'Public Sans', sans-serif", fontSize: 14 }}>
           Return to Island Innovators Home
         </Link>
       </div>
@@ -267,7 +277,8 @@ function DesktopSuccess() {
             {/* Description */}
             <SuccessCopy />
 
-            <Link className="underline font-semibold text-white cursor-pointer" href="/" style={{ fontFamily: "'Public Sans', sans-serif", fontSize: 16 }}>
+            <SocialShares />
+            <Link className="underline font-semibold text-white cursor-pointer" href={SITE_URL} style={{ fontFamily: "'Public Sans', sans-serif", fontSize: 16 }}>
               Return to Island Innovators Home
             </Link>
           </div>

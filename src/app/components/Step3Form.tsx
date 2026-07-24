@@ -80,7 +80,7 @@ function CategoryIcon({ id, selected }: { id: PartnerCategoryId; selected: boole
       </svg>
     );
   }
-  if (id === "lifestyle") {
+  if (id === "lifestyle" || id === "business-services") {
     return (
       <svg width="20" height="20" viewBox="0 0 14 14" fill="none">
         <path d={svgPaths.p327fee80} fill={color} />
@@ -156,6 +156,11 @@ export function Step3Form({ onBack, onSubmit, previewLogoFile, previewOrgName, p
 
   const addBenefit = (id: string) => {
     setAddedBenefits((prev) => [...prev, id]);
+    const benefit = benefitItems.find((item) => item.id === id);
+    const defaultValue = benefit && "defaultValue" in benefit ? benefit.defaultValue : undefined;
+    if (defaultValue) {
+      setBenefitValues((prev) => ({ ...prev, [id]: defaultValue }));
+    }
     setBenefitAccordionOpen(true);
   };
 
@@ -231,7 +236,7 @@ export function Step3Form({ onBack, onSubmit, previewLogoFile, previewOrgName, p
               {/* Banner */}
               <div
                 className="h-[120px] mb-[-24px] relative shrink-0 w-full overflow-hidden"
-                style={{ backgroundImage: `url(${imgBanner.src})`, backgroundSize: "cover", backgroundPosition: "center" }}
+                style={{ backgroundImage: "linear-gradient(135deg, #060606 0%, #272700 65%, #eeff00 140%)" }}
               >
                 <div className="flex flex-row justify-end overflow-clip rounded-[inherit] size-full">
                   <div className="flex gap-1 items-start justify-end p-4">
@@ -299,7 +304,7 @@ export function Step3Form({ onBack, onSubmit, previewLogoFile, previewOrgName, p
               <div className="flex flex-col gap-6">
                 {/* Business Category — single select */}
                 <div className="flex flex-col gap-4">
-                  <p className="font-['Public_Sans'] font-medium leading-5 text-base text-black">Select Your Business Category</p>
+                  <p className="font-['Public_Sans'] font-medium leading-5 text-base text-black">Select the Category that best describes your Business</p>
                   <div className="flex flex-wrap gap-3">
                     {PARTNER_CATEGORIES.map((cat) => {
                       const selected = selectedCategory === cat.id;

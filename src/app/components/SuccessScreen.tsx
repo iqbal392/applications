@@ -3,6 +3,7 @@ import confetti from "canvas-confetti";
 import svgPaths from "../../imports/Success/svg-o51vsaqfqt";
 
 const CONFETTI_COLORS = ["#FFD900", "#FFFFED", "#EEFF00", "#FFFFED", "#FDFDB9", "#EEFF00"];
+const SITE_URL = "https://islandinnovators.org";
 
 function SuccessMotionStyles() {
   return (
@@ -180,10 +181,8 @@ function GlowDot({ id }: { id: string }) {
 }
 
 const TIMELINE_ITEMS = [
-  { id: "dot_1", title: "Team Review", description: "We'll be reviewing your application in 3-5 days." },
   { id: "dot_2", title: "Status Update", description: "Your application status will be updated to your email" },
   { id: "dot_3", title: "Onboarding", description: "We'll be in touch with you for welcoming call" },
-  { id: "dot_4", title: "AI Innovation Pilot", description: "Build high-impact AI PoCs." },
 ];
 
 function Timeline() {
@@ -259,6 +258,12 @@ function NextStepsCard({ onBackToHome }: { onBackToHome?: () => void }) {
               </svg>
             </div>
           </button>
+          <div className="flex items-center gap-3">
+            <span className="font-['Public_Sans'] text-xs text-[#a6a6a6]">Share</span>
+            <a aria-label="Share on LinkedIn" className="font-['Public_Sans'] text-xs font-semibold text-[#eeff00] underline" href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(SITE_URL)}`} rel="noreferrer" target="_blank">LinkedIn</a>
+            <a aria-label="Share on X" className="font-['Public_Sans'] text-xs font-semibold text-[#eeff00] underline" href={`https://x.com/intent/post?url=${encodeURIComponent(SITE_URL)}`} rel="noreferrer" target="_blank">X</a>
+            <a aria-label="Share by email" className="font-['Public_Sans'] text-xs font-semibold text-[#eeff00] underline" href={`mailto:?subject=${encodeURIComponent("Island Innovators")}&body=${encodeURIComponent(SITE_URL)}`}>Email</a>
+          </div>
         </div>
       </div>
 
@@ -318,13 +323,12 @@ export function SuccessScreen({ onBackToHome }: Props) {
 
             {/* Subtitle */}
             <div className="font-['Public_Sans'] font-normal text-[#6d6d6d] text-[13px] md:text-base text-center">
-              <p>Thank you for joining Island Innovators.</p>
-              <p>We'll be review your application.</p>
+              <p>Your application has been securely saved.</p>
             </div>
           </div>
 
           {/* Next Steps card */}
-          <NextStepsCard onBackToHome={onBackToHome} />
+          <NextStepsCard onBackToHome={onBackToHome ?? (() => { window.location.assign(SITE_URL); })} />
         </div>
       </div>
     </div>

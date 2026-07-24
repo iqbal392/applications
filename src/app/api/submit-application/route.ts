@@ -43,14 +43,23 @@ export async function POST(request: Request) {
   try {
     const body: unknown = await request.json();
     const payload = isJsonObject(body) ? withApplicationUniqueId(body, "member") : body;
-    const response = await fetch(submissionUrl, {
-      method: "POST",
-      headers: {
-        "Content-Type": "text/plain;charset=utf-8",
-      },
-      body: JSON.stringify(payload),
-      redirect: "follow",
-    });
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 20_000);
+    let response: Response;
+
+    try {
+      response = await fetch(submissionUrl, {
+        method: "POST",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8",
+        },
+        body: JSON.stringify(payload),
+        redirect: "follow",
+        signal: controller.signal,
+      });
+    } finally {
+      clearTimeout(timeout);
+    }
 
     const text = await response.text();
     let result: AppsScriptResponse = {};

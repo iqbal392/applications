@@ -192,7 +192,7 @@ export function Step2Form({ onBack, onNext, defaultValues, onChange }: Props) {
             <div className="mb-[-24px] relative shrink-0 w-full z-[2] flex flex-col">
 
               {/* Banner header — mb-[-24px] makes avatar overlap banner bottom */}
-              <div className="h-[120px] mb-[-24px] relative shrink-0 w-full overflow-hidden" style={{ backgroundImage: `url(${imgBanner.src})`, backgroundSize: 'cover', backgroundPosition: 'center' }}>
+                <div className="h-[120px] mb-[-24px] relative shrink-0 w-full overflow-hidden" style={{ backgroundImage: "linear-gradient(135deg, #060606 0%, #272700 65%, #eeff00 140%)" }}>
                 <div className="flex flex-row justify-end overflow-clip rounded-[inherit] size-full">
                   <div className="flex gap-1 items-start justify-end p-4">
                     <span className="backdrop-blur-[77.1px] bg-[rgba(238,255,0,0.25)] border border-[rgba(255,255,255,0.45)] flex items-center justify-center px-3 rounded-full font-['Public_Sans'] font-semibold text-xs text-white leading-7 whitespace-nowrap">New Partner</span>

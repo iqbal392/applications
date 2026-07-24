@@ -168,13 +168,27 @@ const createApplicationPayload = async (
 
 const submitApplicationToGoogleSheet = async (payload: ApplicationPayload) => {
   const requestBody = JSON.stringify(payload);
-  const response = await fetch("/api/submit-application", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: requestBody,
-  });
+  const controller = new AbortController();
+  const timeout = window.setTimeout(() => controller.abort(), 25_000);
+  let response: Response;
+
+  try {
+    response = await fetch("/api/submit-application", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: requestBody,
+      signal: controller.signal,
+    });
+  } catch (error) {
+    if (error instanceof DOMException && error.name === "AbortError") {
+      throw new Error("Submission timed out. Please try again.");
+    }
+    throw error;
+  } finally {
+    window.clearTimeout(timeout);
+  }
 
   const responseText = await response.text().catch(() => "");
   let result: { error?: string } = {};
@@ -732,10 +746,10 @@ function MobileCompletedIcon() {
 /* ─── Vertical Stepper (Desktop) ─────────────────────────── */
 function VerticalStepper({ active }: { active: number }) {
   const stepDefs = [
-    { label: "About You", sub: "A few about yourself" },
-    { label: "Ecosystem Fit & Intent", sub: "What brings you here" },
-    { label: "Your Work", sub: "Share what you do" },
-    { label: "Final Steps", sub: "A few about yourself" },
+    { label: "About You", sub: "" },
+    { label: "Ecosystem Fit & Intent", sub: "" },
+    { label: "Your Work", sub: "" },
+    { label: "Final Steps", sub: "" },
   ];
 
   const getIcon = (i: number) => {
@@ -925,7 +939,7 @@ function BackButton({ small }: { small?: boolean }) {
   const size = small ? 20 : 28;
   const vbSize = small ? 12.857 : 18;
   return (
-    <Link className="flex items-center gap-4 cursor-pointer group" href="/">
+    <Link className="flex items-center gap-4 cursor-pointer group" href="https://islandinnovators.org">
       <div className="relative rounded-[43.75px] shrink-0 flex items-center justify-center" style={{ width: size, height: size, border: "0.438px solid white" }}>
         <svg width={vbSize * 0.8} height={vbSize * 0.8} viewBox={`0 0 ${vbSize} ${vbSize}`} fill="none">
           <path d={`M${vbSize * 0.23} ${vbSize / 2}H${vbSize * 0.79}`} stroke="white" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" />
@@ -1746,7 +1760,7 @@ export default function App() {
       <Logo />
       <div className="grid-rows-[max-content] inline-grid leading-[0] place-items-start relative w-full">
         <p className="col-1 row-1 not-italic relative w-full text-[48px] lg:text-[64px]" style={{ fontFamily: "'Instrument Serif', serif", lineHeight: 1.119, color: "white" }}>
-          Request Your Invitation.
+           Membership Application.
         </p>
         <div className="hidden lg:block col-1 h-[5px] relative row-1" style={{ marginLeft: "1.36%", marginTop: 131.5, width: "60.32%" }}>
           <div className="absolute inset-[-20%_-0.49%_-20%_-0.45%]">
@@ -1755,9 +1769,7 @@ export default function App() {
         </div>
       </div>
       <div style={{ fontFamily: "'Public Sans', sans-serif", fontSize: 16, color: "#6d6d6d", lineHeight: 0 }}>
-        <p style={{ lineHeight: "normal", marginBottom: 0 }}>We are built for calibre, not clout. The Shared Success Network is a curated, application-only ecosystem for proven founders and executives.</p>
-        <p style={{ lineHeight: "normal", marginBottom: 0 }}>​</p>
-        <p style={{ lineHeight: "normal" }}>Our admissions committee reviews every application individually to ensure absolute talent density and mutual value. We do not optimize for raw volume. Complete your brief professional profile below so we can understand what you are building and how you will strengthen the region.</p>
+        <p style={{ lineHeight: "normal" }}>Complete your brief professional profile below so we can understand what you are building and how you will strengthen the region.</p>
       </div>
       <BackButton />
     </div>
@@ -1769,7 +1781,7 @@ export default function App() {
       <Logo />
       <div className="relative w-full max-w-[390px] order-2">
         <p className="font-['Instrument_Serif'] text-[32px] md:text-[64px] text-white leading-[1.119]">
-          Request Your Invitation.
+           Membership Application.
         </p>
         <div className="hidden md:block absolute bottom-0 left-[1.36%] h-[5px] w-[60.32%]">
           <div className="absolute inset-[-20%_-0.49%_-20%_-0.45%]">
@@ -1778,8 +1790,7 @@ export default function App() {
         </div>
       </div>
       <div className="font-['Public_Sans'] font-normal text-[13px] md:text-base text-[#6d6d6d] leading-normal max-w-[390px] order-3">
-        <p>We are built for calibre, not clout. The Shared Success Network is a curated, application-only ecosystem for proven founders and executives.</p>
-        <p className="mt-3">Our admissions committee reviews every application individually to ensure absolute talent density and mutual value. We do not optimize for raw volume. Complete your brief professional profile below so we can understand what you are building and how you will strengthen the region.</p>
+        <p>Complete your brief professional profile below so we can understand what you are building and how you will strengthen the region.</p>
       </div>
       <div className="order-4">
         <BackButton small />
@@ -1962,7 +1973,7 @@ export default function App() {
       </div>
 
       <p style={{ fontFamily: "'Public Sans', sans-serif", fontSize: 12, lineHeight: "18px", color: "#777" }}>
-        By submitting, you agree that your application details will be saved to our admissions Google Sheet. Uploaded file contents are not stored; only the file names, types, and sizes are included.
+        By submitting, you agree that your application details will be securely saved.
       </p>
     </div>
   );

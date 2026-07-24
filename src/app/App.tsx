@@ -1,7 +1,6 @@
 "use client";
 
 import ky from "ky";
-import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import svgPaths from "../imports/Step1Empty/svg-6gdn5eq5j1";
@@ -252,7 +251,6 @@ function Step1Form({ onNext, defaultValues, onChange }: {
 }
 
 export default function App() {
-  const router = useRouter();
   const isDesktop = useIsDesktop();
   const [currentStep, setCurrentStep] = useState<1 | 2 | 3 | "success">(1);
   const [step1Defaults, setStep1Defaults] = useState<Partial<Step1Data>>({});
@@ -311,7 +309,8 @@ export default function App() {
         year_founded: step2Defaults.yearFounded ?? "",
       };
 
-      await ky.post("/api/partner-application", { json: payload, timeout: 60_000 }).json<ApiResult>();
+      // Let the proxy return its successful timeout warning instead of aborting the browser request first.
+      await ky.post("/api/partner-application", { json: payload, timeout: 25_000 }).json<ApiResult>();
       setCurrentStep("success");
     } catch (error) {
       const message = error instanceof Error ? error.message : "Unknown submission error";
@@ -322,7 +321,7 @@ export default function App() {
   };
 
   if (currentStep === "success") {
-    return <SuccessScreen onBackToHome={() => router.push("/")} />;
+    return <SuccessScreen onBackToHome={() => { window.location.assign("https://islandinnovators.org"); }} />;
   }
 
   return (
@@ -373,10 +372,7 @@ export default function App() {
                 </svg>
               </div>
             </div>
-            <p className="font-['Public_Sans'] font-normal text-[13px] md:text-base text-[#6d6d6d] leading-normal max-w-[390px] order-3">
-              {`We're building a trusted network of organizations committed to creating opportunities, strengthening connections, and supporting growth across the Caribbean.`}
-            </p>
-            <button className="flex gap-2 md:gap-4 items-center order-4 md:order-1" onClick={() => router.push("/")} type="button">
+             <button className="flex gap-2 md:gap-4 items-center order-4 md:order-1" onClick={() => window.location.assign("https://islandinnovators.org")} type="button">
               <div className="relative rounded-full shrink-0 size-5 border border-white/60 flex items-center justify-center">
                 <svg fill="none" viewBox="0 0 12.857 12.857" className="size-[11px]">
                   <path d="M2.946 6.43H10.178" stroke="white" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.07" />
@@ -443,10 +439,7 @@ export default function App() {
                   </svg>
                 </div>
               </div>
-              <p className="font-['Public_Sans'] font-normal leading-normal text-[#6d6d6d] text-base">
-                {`We're building a trusted network of organizations committed to creating opportunities, strengthening connections, and supporting growth across the Caribbean.`}
-              </p>
-              <button className="flex gap-4 items-center" onClick={() => router.push("/")} type="button">
+              <button className="flex gap-4 items-center" onClick={() => window.location.assign("https://islandinnovators.org")} type="button">
                 <div className="rounded-full size-7 border border-white/60 flex items-center justify-center shrink-0">
                   <svg fill="none" viewBox="0 0 18 18" className="size-[18px]">
                     <path d="M4.125 9H14.25" stroke="white" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" />

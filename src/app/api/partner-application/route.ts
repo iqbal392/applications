@@ -30,7 +30,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    await ky.post(endpoint, { json: parsed.data, throwHttpErrors: false, timeout: 120_000 });
+    await ky.post(endpoint, { json: parsed.data, throwHttpErrors: false, timeout: 20_000 });
   } catch (error) {
     if (error instanceof TimeoutError) {
       return NextResponse.json({ ok: true, warning: "Apps Script accepted the request but did not respond before the timeout" });
